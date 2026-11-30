@@ -111,7 +111,10 @@ const sharedAt=p=>{const r=surahsOn(p);return r.length>1?r:null};
 const juzRange=j=>[j===1?1:20*(j-1)+2, j===30?604:20*j+1];
 const KEY="quran-tracker-v1";
 const pad=n=>String(n).padStart(2,"0");
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const realToday=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+let MAGH={time:"19:10",src:"approx"};
+const hhmm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
+const today=()=>{const r=realToday();if(hhmm(new Date())<MAGH.time)return r;const [y,m,d]=r.split("-").map(Number);const t=new Date(y,m-1,d+1);return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())};
 const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())};
 const fmt=s=>{if(s==="0")return"Before tracking";const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})};
 
@@ -153,27 +156,41 @@ function streak(){const days=new Set(S.filter(v=>v&&v!=="0"));Object.values(pt()
 const HM=["Muharram","Safar","Rabiulawal","Rabiulakhir","Jamadilawal","Jamadilakhir","Rejab","Syaaban","Ramadan","Syawal","Zulkaedah","Zulhijjah"];
 function hijri(ds){try{const [y,m,d]=ds.split("-").map(Number);const parts=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date(y,m-1,d,12));
   const g=t=>+parts.find(x=>x.type===t).value;return g("day")+" "+HM[g("month")-1]+" "+parseInt(String(g("year")))+"H"}catch(e){return""}}
-let MAGH={time:"19:10",src:"approx"};
-const hhmm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
 const t12=h=>{const [H,M]=h.split(":").map(Number);return (H%12||12)+":"+pad(M)+" "+(H>=12?"pm":"am")};
+const DEF_LOC={lat:1.5373,lng:104.2297,name:"Bandar Penawar (default)"};
+let LOC=DEF_LOC,LOCMSG="";try{const l=JSON.parse(localStorage.getItem("quran-loc"));if(l&&isFinite(l.lat)&&isFinite(l.lng))LOC=l}catch(e){}
+const inMY=l=>l.lat>0.8&&l.lat<7.6&&l.lng>99.5&&l.lng<119.5;
 async function loadMaghrib(){
-  const t=today(),ck="quran-maghrib-"+t;
-  try{const c=localStorage.getItem(ck);if(c){MAGH={time:c,src:"cached"};renderDate();return}}catch(e){}
-  const LAT=1.5373,LNG=104.2297;let got=null,src="";
-  try{const r=await fetch("https://api.waktusolat.app/v2/solat/gps/"+LAT+"/"+LNG);const j=await r.json();
+  const t=realToday(),ck="quran-maghrib-"+t+"-"+LOC.lat.toFixed(1)+","+LOC.lng.toFixed(1);
+  try{const c=localStorage.getItem(ck);if(c){MAGH={time:c,src:"cached"};renderDate();render();return}}catch(e){}
+  let got=null,src="";
+  if(inMY(LOC)){try{const r=await fetch("https://api.waktusolat.app/v2/solat/gps/"+LOC.lat+"/"+LOC.lng);const j=await r.json();
     const arr=j.prayers||j.data||j.prayerTime||[];const day=+t.slice(8);
     const e=Array.isArray(arr)?(arr.find(x=>+x.day===day)||arr[day-1]):null;let v=e&&(e.maghrib||e.Maghrib);
     if(typeof v==="number"){got=hhmm(new Date(v>1e11?v:v*1000))}else if(typeof v==="string"&&/^\d{1,2}:\d{2}/.test(v)){got=v.slice(0,5).padStart(5,"0")}
-    if(got)src="JAKIM"}catch(e){}
-  if(!got){try{const [y,m,d]=t.split("-");const r=await fetch("https://api.aladhan.com/v1/timings/"+d+"-"+m+"-"+y+"?latitude="+LAT+"&longitude="+LNG+"&method=17");const j=await r.json();
+    if(got)src="JAKIM"}catch(e){}}
+  if(!got){try{const [y,m,d]=t.split("-");const r=await fetch("https://api.aladhan.com/v1/timings/"+d+"-"+m+"-"+y+"?latitude="+LOC.lat+"&longitude="+LOC.lng+(inMY(LOC)?"&method=17":""));const j=await r.json();
     const v=j&&j.data&&j.data.timings&&j.data.timings.Maghrib;if(v){got=v.slice(0,5);src="Aladhan"}}catch(e){}}
-  if(got){MAGH={time:got,src};try{localStorage.setItem(ck,got)}catch(e){}renderDate()}
+  if(got){MAGH={time:got,src};try{localStorage.setItem(ck,got)}catch(e){}renderDate();render()}
 }
-function renderDate(){const t=today(),[y,m,d]=t.split("-").map(Number),now=new Date();
-  const after=hhmm(now)>=MAGH.time;
-  document.getElementById("dateBar").innerHTML="<b>"+new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+"</b>"+hijri(after?addDays(t,1):t)+
-   " <span>· new Hijri day starts at Maghrib ("+t12(MAGH.time)+(MAGH.src==="approx"?", approx.":"")+"). Calendar approx. — may differ by a day.</span>"}
-setInterval(renderDate,60000);
+function updateLocation(){
+  if(!navigator.geolocation){LOCMSG="Location not available on this device.";renderDate();return}
+  LOCMSG="Getting location…";renderDate();
+  navigator.geolocation.getCurrentPosition(pos=>{
+    LOC={lat:+pos.coords.latitude.toFixed(4),lng:+pos.coords.longitude.toFixed(4),name:"Your location"};
+    try{localStorage.setItem("quran-loc",JSON.stringify(LOC))}catch(e){}
+    LOCMSG="Location updated.";MAGH={time:"19:10",src:"approx"};loadMaghrib();renderDate();
+  },err=>{LOCMSG="Couldn't get location (allow Location for this site in Settings). Using "+LOC.name+".";renderDate()},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
+}
+let lastDay=null;
+function renderDate(){const rt=realToday(),[y,m,d]=rt.split("-").map(Number),t=today();
+  const el=document.getElementById("dateBar");
+  el.innerHTML="<b>"+new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+"</b>"+hijri(t)+
+   " <span>· new day starts at Maghrib ("+t12(MAGH.time)+(MAGH.src==="approx"?", approx.":"")+")"+(t!==rt?" — tracking day is now "+t:"")+"</span>"+
+   "<br><span>📍 "+LOC.name+(LOC.name==="Your location"?" ("+LOC.lat+", "+LOC.lng+")":"")+" · <a href='#' id='locBtn' style='color:var(--green);font-weight:600'>Update location</a>"+(LOCMSG?" · "+LOCMSG:"")+"</span>";
+  const lb=document.getElementById("locBtn");if(lb)lb.onclick=ev=>{ev.preventDefault();updateLocation()};
+}
+setInterval(()=>{const t=today();if(lastDay!==null&&t!==lastDay){lastDay=t;render()}else{lastDay=t;renderDate()}},30000);
 function renderTop(){renderDate();
   const n=readPages().length, left=604-n, pct=n/604*100;
   document.getElementById("arc").style.strokeDashoffset=276.46*(1-n/604);

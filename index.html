@@ -61,6 +61,8 @@ input[type=number]{flex:1;min-width:0;border:1px solid var(--line);background:va
 .toast{position:fixed;left:14px;right:14px;bottom:14px;max-width:612px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;z-index:9}
 .toast button{background:none;border:0;color:var(--gold);font-weight:700;font-size:15px}
 .hide{display:none}
+.sel{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;font-size:16px}
+details.sd{border-top:1px solid var(--line);padding:8px 0}details.sd:first-child{border-top:0}details.sd summary{list-style:none;cursor:pointer}details.sd summary::-webkit-details-marker{display:none}details.sd .h{display:flex;justify-content:space-between;margin-bottom:4px;font-size:14px;gap:8px}details.sd .h span:last-child{color:var(--mute);font-size:12px;text-align:right}.btn.sm,.btn.su,.btn.sw{padding:10px;font-size:14px}
 #dateBar{background:linear-gradient(120deg,var(--green2),var(--gold2));border-radius:14px;padding:10px 14px;margin:2px 0 10px;font-size:14px;line-height:1.35}#dateBar b{display:block;font-size:16px}#dateBar span{color:var(--mute);font-size:12px}
 .cell.pt{background:linear-gradient(135deg,var(--green2) 50%,var(--un) 50%);color:var(--green);font-weight:600}
 .cell.sh{position:relative}.cell.sh::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--dot)}
@@ -107,9 +109,12 @@ const NAMES="Al-Fatihah,Al-Baqarah,Ali 'Imran,An-Nisa',Al-Ma'idah,Al-An'am,Al-A'
 const START=[0,1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
 const ENDS=[0,1,49,76,106,127,150,176,186,207,221,235,248,255,261,267,281,293,304,312,321,331,341,349,359,366,376,385,396,404,410,414,417,427,434,440,445,452,458,467,476,482,489,495,498,502,506,510,515,517,520,523,525,528,531,534,537,541,545,548,551,552,554,555,557,559,561,564,566,568,570,571,573,575,577,578,580,581,583,584,585,586,587,589,589,590,591,592,592,594,594,595,596,596,596,597,597,598,599,599,600,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
 const END=s=>ENDS[s];
+const PF=[0,1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,746,752,759,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,921,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4918,4942,4969,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5287,5314,5332,5358,5386,5415,5430,5448,5461,5476,5495,5513,5543,5571,5597,5617,5642,5673,5703,5728,5759,5801,5830,5855,5883,5910,5932,5964,5994,6017,6044,6073,6099,6126,6138,6156,6177,6194,6208,6222,6237];
+const FIRST=[0,1,8,294,494,670,790,955,1161,1236,1365,1474,1597,1708,1751,1803,1902,2030,2141,2251,2349,2484,2596,2674,2792,2856,2933,3160,3253,3341,3410,3470,3504,3534,3607,3661,3706,3789,3971,4059,4134,4219,4273,4326,4415,4474,4511,4546,4584,4613,4631,4676,4736,4785,4847,4902,4980,5076,5105,5127,5151,5164,5178,5189,5200,5218,5230,5242,5272,5324,5376,5420,5448,5476,5496,5552,5592,5623,5673,5713,5759,5801,5830,5849,5885,5910,5932,5949,5968,5994,6024,6044,6059,6080,6091,6099,6107,6126,6131,6139,6147,6158,6169,6177,6180,6189,6194,6198,6205,6208,6214,6217,6222,6226,6231];
+const CNT=[0,7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 const sharedAt=p=>{const r=surahsOn(p);return r.length>1?r:null};
 const juzRange=j=>[j===1?1:20*(j-1)+2, j===30?604:20*j+1];
-const KEY="quran-tracker-v1";
+const KEY="quran-tracker-v1",KEY2="quran-tracker-v2";
 const pad=n=>String(n).padStart(2,"0");
 const realToday=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
 let MAGH={time:"19:10",src:"approx"};
@@ -118,8 +123,36 @@ const today=()=>{const r=realToday();if(hhmm(new Date())<MAGH.time)return r;cons
 const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())};
 const fmt=s=>{if(s==="0")return"Before tracking";const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})};
 
-let S; // array 0..604; null unread, "0" baseline, else date
-function defaults(){const a=Array(605).fill(null);for(let p=1;p<=575;p++)a[p]="0";return a}
+let AY=defaults(),S=[],PT={}; // AY[id]: null unread | "0" before tracking | date. S/PT are derived page views
+function defaults(){const a=Array(6238).fill(null);const e=PF[576]-1;for(let i=1;i<=e;i++)a[i]="0";return a}
+const pageOfId=id=>{let lo=1,hi=604;while(lo<hi){const m=(lo+hi+1)>>1;if(PF[m]<=id)lo=m;else hi=m-1}return lo};
+const surahOfId=id=>{let lo=1,hi=114;while(lo<hi){const m=(lo+hi+1)>>1;if(FIRST[m]<=id)lo=m;else hi=m-1}return lo};
+const idOf=(s,a)=>FIRST[s]+a-1,ayahOf=id=>id-FIRST[surahOfId(id)]+1,lastIdOf=s=>FIRST[s]+CNT[s]-1;
+const countAyat=()=>{let n=0;for(let i=1;i<=6236;i++)if(AY[i])n++;return n};
+const countDate=d=>{let n=0;for(let i=1;i<=6236;i++)if(AY[i]===d)n++;return n};
+const nextAyah=()=>{for(let i=1;i<=6236;i++)if(!AY[i])return i;return null};
+const ayatRead=s=>{let c=0;for(let i=FIRST[s];i<=lastIdOf(s);i++)if(AY[i])c++;return c};
+const firstUnreadIn=s=>{for(let i=FIRST[s];i<=lastIdOf(s);i++)if(!AY[i])return i-FIRST[s]+1;return 1};
+function rebuild(){
+  S=Array(605).fill(null);PT={};
+  for(let p=1;p<=604;p++){let all=true,any=false,late="";
+    for(let id=PF[p];id<PF[p+1];id++){const v=AY[id];if(v){any=true;if(v>late)late=v}else all=false}
+    if(all)S[p]=late;
+    else if(any){const r=surahsOn(p);let k=0;
+      for(const sx of r){const lo=Math.max(PF[p],FIRST[sx]),hi=Math.min(PF[p+1]-1,lastIdOf(sx));let ok=true;for(let i=lo;i<=hi;i++)if(!AY[i]){ok=false;break}if(ok)k++;else break}
+      PT[p]={k,d:late}}}
+}
+function packAY(){const dates=[],runs=[];let cur=null,st=0;
+  for(let id=1;id<=6237;id++){const v=id<=6236?AY[id]:null;
+    if(v!==cur){if(cur){let di=dates.indexOf(cur);if(di<0){dates.push(cur);di=dates.length-1}runs.push([st,id-1,di])}cur=v;st=id}}
+  return {dates,runs}}
+function unpackAY(o){if(!o||!Array.isArray(o.runs)||!Array.isArray(o.dates))return null;const a=Array(6238).fill(null);
+  for(const r of o.runs){const [x,y,di]=r;if(!(x>=1&&y<=6236&&x<=y)||typeof o.dates[di]!=="string")return null;for(let i=x;i<=y;i++)a[i]=o.dates[di]}return a}
+function fromPages(S1,pt1){const a=Array(6238).fill(null);
+  for(let p=1;p<=604;p++){const v=S1[p];
+    if(v){for(let id=PF[p];id<PF[p+1];id++)a[id]=v}
+    else if(pt1&&pt1[p]){const r=surahsOn(p).slice(0,pt1[p].k);for(const sx of r){const lo=Math.max(PF[p],FIRST[sx]),hi=Math.min(PF[p+1]-1,lastIdOf(sx));for(let i=lo;i<=hi;i++)a[i]=pt1[p].d||"0"}}}
+  return a}
 let G={days:28,start:today()};
 let prev=null, tab="recap", period="all", saveT=null, dbDoc=null;
 
@@ -127,31 +160,38 @@ function surahsOn(p){const r=[];for(let s=1;s<=114;s++)if(p>=START[s]&&p<=END(s)
 function runs(ps){ps=[...ps].sort((a,b)=>a-b);const o=[];let a=null,b=null;for(const p of ps){if(a===null){a=b=p}else if(p===b+1){b=p}else{o.push([a,b]);a=b=p}}if(a!==null)o.push([a,b]);return o}
 const runTxt=r=>r.map(([a,b])=>a===b?""+a:a+"–"+b).join(", ");
 function surahTxt(ps,all){const set=[];ps.forEach(p=>surahsOn(p).forEach(s=>{if((all||doneFor(p,s))&&!set.includes(s))set.push(s)}));set.sort((a,b)=>a-b);if(!set.length)return"";const nm=s=>s+". "+NAMES[s-1];if(set.length<=3)return set.map(nm).join(" → ");return nm(set[0])+" → "+nm(set[set.length-1])+" ("+set.length+" surahs)"}
-const pt=()=>G.pt||(G.pt={});
-const doneFor=(p,s2)=>!!S[p]||(pt()[p]&&surahsOn(p).indexOf(s2)<pt()[p].k&&surahsOn(p).indexOf(s2)>=0);
+const pt=()=>PT;
+const doneFor=(p,s2)=>{const lo=Math.max(PF[p],FIRST[s2]),hi=Math.min(PF[p+1]-1,lastIdOf(s2));if(lo>hi)return false;for(let i=lo;i<=hi;i++)if(!AY[i])return false;return true};
 const readPages=()=>{const r=[];for(let p=1;p<=604;p++)if(S[p])r.push(p);return r};
 const nextUnread=()=>{for(let p=1;p<=604;p++)if(!S[p])return p;return null};
 
 function save(){
-  try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(KEY+"-goal",JSON.stringify(G))}catch(e){}
+  const packed=packAY();
+  try{localStorage.setItem(KEY2,JSON.stringify(packed));localStorage.setItem(KEY+"-goal",JSON.stringify(G))}catch(e){}
   if(!dbDoc)return;
   clearTimeout(saveT);
-  saveT=setTimeout(()=>{dbDoc.set({pages:JSON.stringify(S),goal:JSON.stringify(G),updated:Date.now()}).catch(()=>{})},700);
+  saveT=setTimeout(()=>{dbDoc.set({ay:JSON.stringify(packed),goal:JSON.stringify(G),updated:Date.now()}).catch(()=>{})},700);
 }
-function snap(){prev={S:S.slice(),G:JSON.stringify(G)}}
-function mark(a,b){snap();const t=today();for(let p=a;p<=b;p++){if(!S[p])S[p]=t;delete pt()[p]}save();render();toast("Marked pages "+(a===b?a:a+"–"+b)+" as read")}
-function toggle(p){snap();const r=surahsOn(p);
-  if(S[p]){S[p]=null;delete pt()[p]}
-  else if(r.length>1){const k=pt()[p]?pt()[p].k:0;if(k+1<r.length)pt()[p]={k:k+1,d:today()};else{S[p]=today();delete pt()[p]}}
-  else S[p]=today();
-  save();render()}
-function markPartial(p,k){snap();pt()[p]={k,d:today()};save();render();toast("Page "+p+": finished "+surahsOn(p).slice(0,k).map(x=>NAMES[x-1]).join(", ")+" only")}
-function undo(){if(!prev)return;S=prev.S;G=JSON.parse(prev.G);prev=null;save();render();hideToast()}
+function snap(){prev={AY:AY.slice(),G:JSON.stringify(G)}}
+function markIds(a,b){const t=today();for(let i=a;i<=b;i++)if(!AY[i])AY[i]=t}
+function commit(msg){rebuild();save();render();if(msg)toast(msg)}
+function mark(a,b){snap();markIds(PF[a],PF[b+1]-1);commit("Marked pages "+(a===b?a:a+"–"+b)+" as read")}
+const ayLabel=(s,a,b)=>s+". "+NAMES[s-1]+" ayah "+(a===b?a:a+"–"+b);
+function markAyat(s,a,b){snap();markIds(idOf(s,a),idOf(s,b));commit("Marked "+ayLabel(s,a,b))}
+function clearAyat(s,a,b){snap();for(let i=idOf(s,a);i<=idOf(s,b);i++)AY[i]=null;commit("Unmarked "+ayLabel(s,a,b))}
+function toggle(p){snap();const r=surahsOn(p),lo=PF[p],hi=PF[p+1]-1;
+  if(S[p]){for(let i=lo;i<=hi;i++)AY[i]=null}
+  else if(r.length>1){const k=PT[p]?PT[p].k:0;if(k+1<r.length)markIds(lo,Math.min(hi,lastIdOf(r[k])));else markIds(lo,hi)}
+  else markIds(lo,hi);
+  commit()}
+function markPartial(p,k){snap();const r=surahsOn(p);markIds(PF[p],Math.min(PF[p+1]-1,lastIdOf(r[k-1])));commit("Page "+p+": finished "+r.slice(0,k).map(x=>NAMES[x-1]).join(", ")+" only")}
+function undo(){if(!prev)return;AY=prev.AY;G=JSON.parse(prev.G);prev=null;rebuild();save();render();hideToast()}
 let toastT;
 function toast(msg){const el=document.getElementById("toast");el.innerHTML="<span>"+msg+"</span><button id='u'>Undo</button>";el.classList.remove("hide");document.getElementById("u").onclick=undo;clearTimeout(toastT);toastT=setTimeout(hideToast,6000)}
 function hideToast(){document.getElementById("toast").classList.add("hide")}
 
-function streak(){const days=new Set(S.filter(v=>v&&v!=="0"));Object.values(pt()).forEach(o=>days.add(o.d));let t=today();if(!days.has(t))t=addDays(t,-1);let n=0;while(days.has(t)){n++;t=addDays(t,-1)}return n}
+function readDays(){const st=new Set();for(let i=1;i<=6236;i++){const v=AY[i];if(v&&v!=="0")st.add(v)}return st}
+function streak(){const days=readDays();let t=today();if(!days.has(t))t=addDays(t,-1);let n=0;while(days.has(t)){n++;t=addDays(t,-1)}return n}
 
 const HM=["Muharram","Safar","Rabiulawal","Rabiulakhir","Jamadilawal","Jamadilakhir","Rejab","Syaaban","Ramadan","Syawal","Zulkaedah","Zulhijjah"];
 function hijri(ds){try{const [y,m,d]=ds.split("-").map(Number);const parts=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(new Date(y,m-1,d,12));
@@ -192,64 +232,79 @@ function renderDate(){const rt=realToday(),[y,m,d]=rt.split("-").map(Number),t=t
 }
 setInterval(()=>{const t=today();if(lastDay!==null&&t!==lastDay){lastDay=t;render()}else{lastDay=t;renderDate()}},30000);
 function renderTop(){renderDate();
-  const n=readPages().length, left=604-n, pct=n/604*100;
-  document.getElementById("arc").style.strokeDashoffset=276.46*(1-n/604);
-  document.getElementById("pct").innerHTML=pct.toFixed(1)+"%<small>"+n+" / 604</small>";
-  const tracked=S.filter(v=>v&&v!=="0");const days=new Set(tracked);
-  const since=addDays(today(),-6);const last7=tracked.filter(d=>d>=since).length;const avg=last7/7;
-  let eta="–";if(left===0)eta="Khatam 🎉";else if(avg>0){const d=Math.ceil(left/avg);const dt=new Date();dt.setDate(dt.getDate()+d);eta=dt.toLocaleDateString(undefined,{day:"numeric",month:"short"})}
+  const na=countAyat(),np=readPages().length,leftA=6236-na,leftP=604-np,pct=na/6236*100;
+  document.getElementById("arc").style.strokeDashoffset=276.46*(1-na/6236);
+  document.getElementById("pct").innerHTML=pct.toFixed(1)+"%<small>"+na+" / 6236 ayat</small>";
+  const since=addDays(today(),-6);let last7=0,lastId=0;for(let i=1;i<=6236;i++){const v=AY[i];if(v){lastId=i;if(v!=="0"&&v>=since)last7++}}
+  const avg=last7/7;
+  let eta="–";if(leftA===0)eta="Khatam 🎉";else if(avg>0){const d=Math.ceil(leftA/avg);const dt=new Date();dt.setDate(dt.getDate()+d);eta=dt.toLocaleDateString(undefined,{day:"numeric",month:"short"})}
+  const sm=t=>`<small style="display:block;font-weight:400;color:var(--mute);font-size:11px">${t}</small>`;
   document.getElementById("stats").innerHTML=
-   `<div>Remaining<strong>${left} pages</strong></div><div>Streak<strong>${streak()} day${streak()===1?"":"s"}</strong></div><div>Avg / day (7d)<strong>${avg.toFixed(1)}</strong></div><div>Est. finish<strong>${eta}</strong></div>`;
-  const rp=readPages();const lastP=rp.length?Math.max(...rp):0;
-  document.getElementById("sub").textContent=lastP?"Last page read: "+lastP+" · "+surahTxt([lastP]):"";
+   `<div>Remaining<strong>${leftA} ayat</strong>${sm(leftP+" pages")}</div><div>Streak<strong>${streak()} day${streak()===1?"":"s"}</strong></div><div>Avg / day (7d)<strong>${Math.round(avg)} ayat</strong>${sm("≈ "+(avg/10.32).toFixed(1)+" pages")}</div><div>Est. finish<strong>${eta}</strong></div>`;
+  document.getElementById("sub").textContent=lastId?"Last read: "+surahOfId(lastId)+". "+NAMES[surahOfId(lastId)-1]+" ayah "+ayahOf(lastId)+" · page "+pageOfId(lastId):"";
 }
+function surahOptions(sel){let o="";for(let x=1;x<=114;x++)o+=`<option value="${x}"${x===sel?" selected":""}>${x}. ${NAMES[x-1]} (${CNT[x]} ayat)</option>`;return o}
 function renderNext(){
-  const el=document.getElementById("nextCard"),p=nextUnread();
-  if(!p){el.innerHTML="<b>Alhamdulillah — all 604 pages read.</b>";return}
+  const el=document.getElementById("nextCard"),id=nextAyah();
+  if(id===null){el.innerHTML="<b>Alhamdulillah — all 6,236 ayat read.</b>";return}
+  const p=pageOfId(id),s=surahOfId(id),a=ayahOf(id);
   const rp=readPages(),lastP=rp.length?Math.max(...rp):0;
-  const r=surahsOn(p),part=pt()[p],nm=x=>x+". "+NAMES[x-1];
+  const r=surahsOn(p),part=PT[p],nm=x=>x+". "+NAMES[x-1];
   let note="",extra="";
-  if(part){const dn=r.slice(0,part.k),rest=r.slice(part.k);
-    note=`<div style="font-size:13px;color:var(--dot)">● Already finished here: ${dn.map(nm).join(", ")}. Continue with ${rest.map(nm).join(", ")}</div>`}
-  else if(r.length>1){note=`<div style="font-size:13px;color:var(--dot)">● Shared page: ${r.map(nm).join(" → ")}</div>`;
-    extra=r.slice(0,-1).map((x,i)=>`<button class="btn sec" data-pk="${i+1}">Stop after ${nm(x)} (continue later)</button>`).join("")}
+  if(part)note=`<div style="font-size:13px;color:var(--dot)">● Part of this page is already read — continue from ${nm(s)} ayah ${a}</div>`;
+  if(r.length>1){note+=`<div style="font-size:13px;color:var(--dot)">● Shared page: ${r.map(nm).join(" → ")}</div>`;
+    extra=r.slice(0,-1).map((x,i)=>lastIdOf(x)>=id?`<button class="btn sec" data-pk="${i+1}">Stop after ${nm(x)} (continue later)</button>`:"").join("")}
   el.innerHTML=`<div class="lbl">${lastP?"You last finished page "+lastP:"Not started yet"}</div>
-  <div style="font-size:13px;color:var(--mute)">${part?"Continue":"Up next"}</div><div style="font-size:24px;font-weight:700;margin-top:-6px">Page ${p}</div><div class="mut" style="margin-top:-6px">${part?r.slice(part.k).map(nm).join(", "):surahTxt([p],true)} · Juz ${juzOf(p)}</div>${note}
+  <div style="font-size:13px;color:var(--mute)">${part?"Continue":"Up next"}</div><div style="font-size:24px;font-weight:700;margin-top:-6px">Page ${p}</div><div class="mut" style="margin-top:-6px">${nm(s)} · ayah ${a} · Juz ${juzOf(p)}</div>${note}
   <button class="btn" id="fin">✓ ${part?"I've read the rest of page "+p:"I've read page "+p}</button>${extra}
   <div class="lbl" style="margin-top:2px">Read several pages? Enter the last page you finished:</div>
-  <div class="row"><input id="upto" type="number" min="${p}" max="604" inputmode="numeric" placeholder="e.g. ${Math.min(604,p+4)}"><button class="btn sec" id="go" style="width:auto">Save pages ${p}–…</button></div>`;
+  <div class="row"><input id="upto" type="number" min="${p}" max="604" inputmode="numeric" placeholder="e.g. ${Math.min(604,p+4)}"><button class="btn sec" id="go" style="width:auto">Save pages ${p}–…</button></div>
+  <div class="lbl" style="margin-top:2px">Or read by ayat (any surah):</div>
+  <select class="sel" id="as">${surahOptions(s)}</select>
+  <div class="row"><input id="af" type="number" inputmode="numeric" placeholder="From ayah" value="${a}"><input id="at" type="number" inputmode="numeric" placeholder="To ayah (max ${CNT[s]})"><button class="btn sec" id="ab" style="width:auto">Save ayat</button></div>
+  <div class="mut" id="am"></div>`;
   el.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>markPartial(p,+b.dataset.pk));
   document.getElementById("fin").onclick=()=>mark(p,p);
   document.getElementById("go").onclick=()=>{const v=parseInt(document.getElementById("upto").value);if(v>=p&&v<=604)mark(p,v)};
+  const sel=document.getElementById("as"),af=document.getElementById("af"),at=document.getElementById("at");
+  sel.onchange=()=>{const x=+sel.value;af.value=firstUnreadIn(x);at.value="";at.placeholder="To ayah (max "+CNT[x]+")"};
+  document.getElementById("ab").onclick=()=>{const x=+sel.value,f=parseInt(af.value),t=parseInt(at.value);
+    if(f>=1&&t>=f&&t<=CNT[x])markAyat(x,f,t);else document.getElementById("am").textContent="Enter From and To ayah between 1 and "+CNT[x]+"."};
 }
 const juzOf=p=>{for(let j=1;j<=30;j++){const [a,b]=juzRange(j);if(p>=a&&p<=b)return j}};
 
+function ayGroup(ids){const by={};ids.forEach(id=>{const x=surahOfId(id);(by[x]=by[x]||[]).push(id-FIRST[x]+1)});
+  return Object.keys(by).map(Number).sort((a,b)=>a-b).map(x=>[x,runs(by[x])])}
+function ayTxt(ids){const g=ayGroup(ids);if(!g.length)return"";
+  const one=([x,r])=>x+". "+NAMES[x-1]+" "+runTxt(r);
+  if(g.length<=4)return g.map(one).join(" · ");
+  const [s1,r1]=g[0],[s2,r2]=g[g.length-1];return s1+". "+NAMES[s1-1]+" "+r1[0][0]+" → "+s2+". "+NAMES[s2-1]+" "+r2[r2.length-1][1]+" ("+g.length+" surahs)"}
+const pagesOf=ids=>{const st=new Set();ids.forEach(id=>st.add(pageOfId(id)));return [...st]};
 function renderRecap(){
   const el=document.getElementById("recap");
-  const by={};S.forEach((v,p)=>{if(p&&v){(by[v]=by[v]||[]).push(p)}});
+  const by={};for(let i=1;i<=6236;i++){const v=AY[i];if(v)(by[v]=by[v]||[]).push(i)}
   let dates=Object.keys(by).filter(d=>d!=="0").sort().reverse();
   const t=today();
   const lo=period==="today"?t:period==="7"?addDays(t,-6):period==="30"?addDays(t,-29):"0000";
   const shown=dates.filter(d=>d>=lo);
-  const total=shown.reduce((a,d)=>a+by[d].length,0);
-  const allPs=shown.flatMap(d=>by[d]);
+  const allIds=shown.flatMap(d=>by[d]).sort((a,b)=>a-b),total=allIds.length;
   let h=`<div class="card"><div class="chips">${[["today","Today"],["7","7 days"],["30","30 days"],["all","All"]].map(([k,l])=>`<button data-p="${k}" class="${period===k?"on":""}">${l}</button>`).join("")}</div>
-  <div class="sum"><div><strong>${total}</strong>pages</div><div><strong>${shown.length}</strong>days</div><div><strong>${(total/Math.max(1,period==="today"?1:period==="7"?7:period==="30"?30:shown.length)).toFixed(1)}</strong>pages/day</div></div>`;
-  if(total)h+=`<div class="mut" style="margin-bottom:6px">Covered: <b style="color:var(--ink)">${runTxt(runs(allPs))}</b><br>${surahTxt(allPs)}</div>`;
-  else h+=`<div class="mut">No pages logged in this period.</div>`;
-  const pe=Object.entries(pt());
-  if(pe.length)h+=`<div class="mut" style="margin-top:8px">Partly read: ${pe.map(([q,o])=>"page "+q+" ("+surahsOn(+q).slice(0,o.k).map(x=>NAMES[x-1]).join(", ")+" done)").join("; ")}</div>`;
+  <div class="sum"><div><strong>${total}</strong>ayat</div><div><strong>${shown.length}</strong>days</div><div><strong>${Math.round(total/Math.max(1,period==="today"?1:period==="7"?7:period==="30"?30:shown.length))}</strong>ayat/day</div></div>`;
+  if(total)h+=`<div class="mut" style="margin-bottom:6px">Pages <b style="color:var(--ink)">${runTxt(runs(pagesOf(allIds)))}</b><br>${ayTxt(allIds)}</div>`;
+  else h+=`<div class="mut">Nothing logged in this period.</div>`;
+  const pe=Object.entries(PT);
+  if(pe.length)h+=`<div class="mut" style="margin-top:8px">Partly read pages: ${pe.map(([q])=>{let c=0;for(let i=PF[q];i<PF[+q+1];i++)if(AY[i])c++;return "page "+q+" ("+c+"/"+(PF[+q+1]-PF[q])+" ayat)"}).join("; ")}</div>`;
   h+=`</div><div class="card">`;
-  if(!dates.length)h+=`<div class="mut">No sessions yet — tap “Finished page” above after you read.</div>`;
-  dates.slice(0,60).forEach(d=>{const ps=by[d];h+=`<div class="day"><div class="d">${d===t?"Today":fmt(d)} <span class="mut">· ${hijri(d)}</span> <span class="mut">· ${ps.length} page${ps.length>1?"s":""}</span></div><div class="p">Pages ${runTxt(runs(ps))}</div><div class="s">${surahTxt(ps)}</div></div>`});
-  if(by["0"]){const ps=by["0"];h+=`<div class="day"><div class="d">Before tracking <span class="mut">· ${ps.length} pages</span></div><div class="p">Pages ${runTxt(runs(ps))}</div><div class="s">${surahTxt(ps)}</div></div>`}
+  if(!dates.length)h+=`<div class="mut">No sessions yet — tap “I've read page” above after you read.</div>`;
+  dates.slice(0,60).forEach(d=>{const ids=by[d];h+=`<div class="day"><div class="d">${d===t?"Today":fmt(d)} <span class="mut">· ${hijri(d)}</span> <span class="mut">· ${ids.length} ayat</span></div><div class="p">Pages ${runTxt(runs(pagesOf(ids)))}</div><div class="s">${ayTxt(ids)}</div></div>`});
+  if(by["0"]){const ids=by["0"];h+=`<div class="day"><div class="d">Before tracking <span class="mut">· ${ids.length} ayat</span></div><div class="p">Pages ${runTxt(runs(pagesOf(ids)))}</div><div class="s">${ayTxt(ids)}</div></div>`}
   h+=`</div>`;
   el.innerHTML=h;
   el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{period=b.dataset.p;renderRecap()});
 }
 function renderPages(){
   const el=document.getElementById("pages"),n=nextUnread(),t=today();const sp=[];for(let q=1;q<=604;q++){const x=sharedAt(q);if(x)sp.push([q,x])}
-  let h=`<div class="mut" style="margin-bottom:4px">Tap a page to mark / unmark. Gold = read today. Outlined = next.</div><div class="legend"><i></i>Blue dot = page shared by two or more surahs · half-filled = only the first surah(s) read</div>
+  let h=`<div class="mut" style="margin-bottom:4px">Tap a page to mark / unmark. Gold = read today. Outlined = next.</div><div class="legend"><i></i>Blue dot = page shared by two or more surahs · half-filled = part of the page read</div>
   <details class="sp"><summary>Shared pages (${sp.length})</summary>${sp.map(([q,r])=>`<div>Page <b>${q}</b>: ${r.map(x=>x+". "+NAMES[x-1]).join(" · ")}</div>`).join("")}</details><div class="juz">`;
   for(let j=1;j<=30;j++){const [a,b]=juzRange(j);let c=0;for(let p=a;p<=b;p++)if(S[p])c++;
     h+=`<h3><span>Juz ${j}</span><span>${c}/${b-a+1}</span></h3><div class="grid">`;
@@ -258,26 +313,41 @@ function renderPages(){
   el.innerHTML=h+"</div>";
   el.querySelectorAll(".cell").forEach(b=>b.onclick=()=>toggle(+b.dataset.p));
 }
+let OPEN_S=null;
+function fillSurah(d){const x=+d.dataset.s,body=d.querySelector(".sbody");
+  const ar=[];for(let i=FIRST[x];i<=lastIdOf(x);i++)if(AY[i])ar.push(i-FIRST[x]+1);
+  body.innerHTML=`<div class="mut" style="margin:8px 0">${ar.length?"Read: ayah "+runTxt(runs(ar)):"Nothing read yet"} · ${CNT[x]} ayat total</div>
+  <div class="row"><input class="sf" type="number" inputmode="numeric" placeholder="From" value="${firstUnreadIn(x)}"><input class="st" type="number" inputmode="numeric" placeholder="To (max ${CNT[x]})"></div>
+  <div class="row" style="margin-top:6px"><button class="btn sec sm">Mark read</button><button class="btn sec su">Unmark</button><button class="btn sec sw">Whole surah</button></div>
+  <div class="mut sg" style="margin-top:6px"></div>`;
+  const f=body.querySelector(".sf"),t=body.querySelector(".st"),g=body.querySelector(".sg");
+  const rng=()=>{const a=parseInt(f.value),b=parseInt(t.value);if(a>=1&&b>=a&&b<=CNT[x])return [a,b];g.textContent="Enter From and To ayah between 1 and "+CNT[x]+".";return null};
+  body.querySelector(".sm").onclick=()=>{const r=rng();if(r){OPEN_S=x;markAyat(x,r[0],r[1])}};
+  body.querySelector(".su").onclick=()=>{const r=rng();if(r){OPEN_S=x;clearAyat(x,r[0],r[1])}};
+  body.querySelector(".sw").onclick=()=>{OPEN_S=x;markAyat(x,1,CNT[x])};
+}
 function renderSurah(){
   let h=`<div class="card">`;
-  for(let s=1;s<=114;s++){const a=START[s],b=END(s);let c=0;for(let p=a;p<=b;p++)if(doneFor(p,s))c++;const tot=b-a+1,pc=c/tot*100;
-    h+=`<div class="srow"><div class="h"><span>${s}. ${NAMES[s-1]} ${c===tot?"✅":""}</span><span>Juz ${juzOf(a)}${juzOf(b)!==juzOf(a)?"–"+juzOf(b):""} · p.${a}${b>a?"–"+b:""} · ${c}/${tot}</span></div><div class="bar"><i style="width:${pc}%"></i></div></div>`}
-  document.getElementById("surah").innerHTML=h+"</div>";
+  for(let x=1;x<=114;x++){const a=START[x],b=END(x),c=ayatRead(x),tot=CNT[x],pc=c/tot*100;
+    h+=`<details class="sd" data-s="${x}"><summary><div class="h"><span>${x}. ${NAMES[x-1]} ${c===tot?"✅":""}</span><span>Juz ${juzOf(a)}${juzOf(b)!==juzOf(a)?"–"+juzOf(b):""} · p.${a}${b>a?"–"+b:""} · ${c}/${tot} ayat</span></div><div class="bar"><i style="width:${pc}%"></i></div></summary><div class="sbody"></div></details>`}
+  const el=document.getElementById("surah");el.innerHTML=h+"</div>";
+  el.querySelectorAll("details.sd").forEach(d=>{d.addEventListener("toggle",()=>{if(d.open){OPEN_S=+d.dataset.s;fillSurah(d)}else if(OPEN_S===+d.dataset.s&&!d.dataset.rs)OPEN_S=null});
+    if(+d.dataset.s===OPEN_S){d.dataset.rs=1;d.open=true;fillSurah(d);setTimeout(()=>{delete d.dataset.rs},50)}});
 }
 const SUM_EN=["Opening prayer: praise Allah, worship Him alone, and ask for the straight path.", "Guidance for believers; Adam and Bani Israel; Qiblah, fasting, Hajj, finance and family law; ends with Ayat al-Kursi and faith.", "Oneness of Allah; the family of 'Imran, Maryam and 'Isa; lessons of Uhud; patience and unity.", "Rights of women, orphans and family; inheritance; justice; dealing with hypocrites and war.", "Fulfilling covenants; lawful and unlawful food; justice; the table sent to 'Isa; the People of the Book.", "Proofs of tawhid in creation; refuting shirk; Ibrahim's reasoning; lawful and unlawful things.", "Adam and Iblis; stories of Nuh, Hud, Salih, Lut, Shu'ayb and Musa; people of Paradise and Hell.", "Lessons of Badr: war spoils, steadfastness, trust in Allah and unity.", "Treaties and conduct with polytheists; Tabuk; exposing hypocrites; repentance.", "Revelation and tawhid; the people of Yunus and Musa's story; signs of Allah.", "Stories of Nuh, Hud, Salih, Ibrahim, Lut, Shu'ayb and Musa; steadfastness.", "The story of Prophet Yusuf: jealousy, patience, trial and forgiveness.", "Signs of Allah in nature; truth and falsehood; hearts find peace in remembrance.", "Messengers bring people from darkness to light; gratitude; Ibrahim's prayer.", "Preservation of the Quran; Iblis; Ibrahim's guests; punishment of Lut's people.", "Allah's blessings (bees, rain, livestock); justice and good conduct; wisdom in da'wah.", "The Night Journey; Bani Israel; moral commands (parents, honesty, no wastefulness).", "People of the Cave, the two gardens, Musa and Khidr, Dhul-Qarnayn: trials of faith, wealth, knowledge and power.", "Zakariyya, Yahya, Maryam and 'Isa; Ibrahim; the mercy of the Most Merciful.", "Musa's call and confrontation with Fir'awn; Adam's lapse; patience.", "Many prophets in brief and their trials; the Hour is near; tawhid.", "Hajj rites; resurrection; permission to defend; sincere servants.", "Qualities of successful believers; stages of human creation; stories of messengers.", "Modesty, family and social etiquette; the slander (ifk) case; Allah's light.", "The Quran as criterion; replies to disbelievers; servants of the Most Merciful.", "Stories of Musa, Ibrahim, Nuh, Hud, Salih, Lut and Shu'ayb; the truth of the Quran.", "Sulayman, the ants and the hoopoe, Queen of Sheba; Salih and Lut; Allah's signs.", "Musa from birth to prophethood; Qarun's arrogance; the Hereafter belongs to the humble.", "Trials test faith; Nuh, Ibrahim, Lut; the spider's weak house.", "Prophecy about Rome; signs in creation; turning to the upright religion.", "Luqman's wisdom advising his son: tawhid, prayer, parents, humility.", "Creation, resurrection, and believers who prostrate.", "The Trench; conduct of the Prophet's household; hijab and social ethics.", "Dawud and Sulayman; the people of Saba' and the broken dam; gratitude.", "Allah the Creator; His favours; good words and deeds rise to Him.", "Messengership, signs and resurrection: the heart of the Quran.", "Angels in ranks; Ibrahim's sacrifice; stories of prophets; praise of Allah.", "Dawud, Sulayman and Ayyub; the creation of Adam and Iblis's arrogance.", "Sincerity in worship; groups entering Paradise and Hell; do not despair of Allah's mercy.", "Forgiver of sins; the believer from Fir'awn's family; the angels' supplication.", "Rejecting the Quran; the call to Allah; repelling evil with good.", "Revelation; consultation (shura); Allah's wisdom and forgiveness.", "Worldly adornments are fleeting; Ibrahim, Musa and 'Isa; piety.", "The blessed night; Fir'awn's people; the fate of the righteous and wrongdoers.", "Signs in nature; follow revelation, not desires; every soul is accountable.", "Kindness to parents; Hud and 'Ad; the jinn listen to the Quran.", "Believers versus disbelievers; striving in Allah's cause; reflecting on the Quran.", "Treaty of Hudaybiyyah; the clear victory; the pledge under the tree.", "Manners with the Prophet; verifying news; brotherhood; avoiding backbiting.", "Resurrection and accountability; Allah is closer than the jugular vein.", "Oaths by the winds; Ibrahim's guests; the purpose of creation is worship.", "Oaths by Mount Tur; reward of the pious and certainty of punishment.", "The Prophet's vision and Mi'raj; rejecting false deities; each bears their own deeds.", "The splitting of the moon; past peoples destroyed; the Quran made easy to remember.", "Allah's blessings, with the refrain \"Which of your Lord's favours will you deny?\"; gardens of Paradise.", "The Event: three groups of people; proofs of resurrection; honour of the Quran.", "Allah's names; spending in His cause; worldly life is play and show.", "The case of Khawla; etiquette of gatherings; loyalty to Allah.", "Expulsion of Banu Nadir; spoils (fay'); Allah's beautiful names.", "Loyalty and relations with disbelievers; testing migrating women.", "Doing what you say; Musa and 'Isa; striving in rows.", "The Prophet as teacher; the Friday prayer.", "Traits of hypocrites; do not be distracted by wealth and children.", "The day of loss and gain; obedience; family as a trial.", "Rulings on divorce and 'iddah; taqwa opens a way out.", "Household lessons; sincere repentance; Maryam and Asiyah.", "Allah's dominion; creation of life and death; reflect on the heavens.", "The Prophet's noble character; owners of the garden; patience.", "The Inevitable; destroyed peoples; the truth of the Quran.", "The ascents of the angels; human impatience; qualities of the steadfast.", "Nuh's long call to his people and his prayer.", "The jinn hear the Quran and believe; only Allah knows the unseen.", "Night prayer; recite the Quran in measured tones; patience.", "The call to warn; purity; warning of Hellfire and accountability.", "The Day of Resurrection; the soul at death; Allah can recreate.", "Human creation as a trial; the righteous and their reward.", "Oaths by the winds; woe to the deniers; signs of Allah's power.", "The Great News: the Day of Judgement; signs in nature.", "Angels taking souls; Musa and Fir'awn; the Hour.", "The blind man; the Quran as reminder; the day one flees from kin.", "Cosmic upheaval on the Last Day; the truth of the Quran.", "The sky splitting; angels recording deeds; the Day of Judgement.", "Woe to those who cheat in measure; Sijjin and 'Illiyyin; believers mocked.", "The sky splitting; receiving the record in the right or left hand.", "People of the Ditch; steadfast believers; Allah is All-Watchful.", "The piercing star; man's origin; the Quran is decisive.", "Glorify the Most High; the Hereafter is better.", "The Overwhelming Event; the fate of faces; reflect on creation.", "Past tyrants; the test of wealth; the tranquil soul.", "Human struggle; the steep path: freeing, feeding, patience.", "Purifying the soul; the people of Thamud.", "Two paths: giving and taqwa versus miserliness.", "Allah has not abandoned you; remember blessings; care for orphans.", "Relief: with hardship comes ease.", "The best form of creation; faith and good deeds.", "First revelation: \"Read!\"; arrogance; prostrate and draw near.", "Laylat al-Qadr, better than a thousand months.", "The clear proof; sincere worship; best and worst of creatures.", "The earthquake; every atom's weight of good and evil is seen.", "The charging horses; man's ingratitude; the graves overturned.", "The Striking Calamity; the weight of deeds.", "Rivalry in wealth distracts; you will be asked about blessings.", "Time: faith, good deeds, truth and patience save from loss.", "Woe to slanderers and hoarders of wealth.", "Allah destroys the army of the elephant.", "Gratitude to the Lord of the Ka'bah.", "Denying the Judgement, neglecting orphans and prayer, withholding small kindnesses.", "Abundant blessing; pray and sacrifice for Allah.", "Clear separation of worship: for you your religion, for me mine.", "Victory and people entering Islam; glorify and seek forgiveness.", "The fate of Abu Lahab.", "Pure tawhid: Allah is One, the Eternal.", "Seeking refuge in Allah from outward evils.", "Seeking refuge from the whispering of Satan."];
 const SUM_MS=["Doa pembuka: memuji Allah, menyembah-Nya semata-mata dan memohon petunjuk ke jalan yang lurus.", "Petunjuk untuk orang beriman; kisah Adam dan Bani Israel; kiblat, puasa, haji, hukum harta dan keluarga; Ayat Kursi dan penutup keimanan.", "Keesaan Allah; keluarga 'Imran, Maryam dan 'Isa; pengajaran Perang Uhud; sabar dan perpaduan.", "Hak wanita, anak yatim dan keluarga; pusaka; keadilan; sikap terhadap munafik dan peperangan.", "Menepati perjanjian; makanan halal dan haram; keadilan; hidangan untuk 'Isa; Ahli Kitab.", "Bukti tauhid dalam ciptaan; menolak syirik; hujah Ibrahim; perkara halal dan haram.", "Adam dan Iblis; kisah Nuh, Hud, Salih, Lut, Syu'aib dan Musa; penghuni syurga dan neraka.", "Pengajaran Perang Badar: harta rampasan, keteguhan, tawakal dan perpaduan.", "Perjanjian dan sikap terhadap musyrikin; Tabuk; pendedahan golongan munafik; taubat.", "Wahyu dan tauhid; kaum Yunus dan kisah Musa; tanda-tanda kekuasaan Allah.", "Kisah Nuh, Hud, Salih, Ibrahim, Lut, Syu'aib dan Musa; keteguhan hati.", "Kisah Nabi Yusuf: iri hati, sabar, ujian dan kemaafan.", "Tanda kebesaran Allah dalam alam; yang hak dan batil; hati tenang dengan zikir.", "Rasul mengeluarkan manusia dari kegelapan kepada cahaya; syukur; doa Ibrahim.", "Pemeliharaan al-Quran; Iblis; tetamu Ibrahim; azab kaum Lut.", "Nikmat Allah (lebah, hujan, ternakan); keadilan dan akhlak mulia; hikmah dalam dakwah.", "Isra' Nabi; Bani Israel; perintah akhlak (ibu bapa, jujur, tidak membazir).", "Ashabul Kahfi, dua kebun, Musa dan Khidir, Zulkarnain: ujian iman, harta, ilmu dan kuasa.", "Zakaria, Yahya, Maryam dan 'Isa; Ibrahim; sifat rahmat Allah.", "Panggilan Musa dan menghadapi Firaun; kesilapan Adam; sabar.", "Ringkasan ramai nabi dan ujian mereka; kiamat hampir; tauhid.", "Syiar haji; kebangkitan; izin mempertahankan diri; hamba yang ikhlas.", "Sifat orang mukmin yang berjaya; peringkat kejadian manusia; kisah para rasul.", "Kesopanan, adab keluarga dan masyarakat; peristiwa fitnah (ifk); cahaya Allah.", "Al-Quran sebagai pembeza; jawapan kepada orang kafir; sifat hamba Allah Yang Maha Pengasih.", "Kisah Musa, Ibrahim, Nuh, Hud, Salih, Lut dan Syu'aib; kebenaran al-Quran.", "Sulaiman, semut, burung hud-hud dan Ratu Saba'; Salih dan Lut; tanda kebesaran Allah.", "Kisah Musa sejak lahir hingga kenabian; kesombongan Qarun; akhirat bagi yang rendah hati.", "Ujian menguji iman; Nuh, Ibrahim, Lut; perumpamaan rumah labah-labah.", "Ramalan tentang Rom; tanda dalam ciptaan; kembali kepada agama yang lurus.", "Hikmah Luqman menasihati anaknya: tauhid, solat, ibu bapa, rendah hati.", "Penciptaan, kebangkitan dan orang beriman yang bersujud.", "Perang Khandaq; adab keluarga Nabi; hijab dan etika sosial.", "Dawud dan Sulaiman; kaum Saba' dan empangan yang runtuh; syukur.", "Allah Pencipta; nikmat-Nya; kata-kata dan amal yang baik naik kepada-Nya.", "Kerasulan, tanda kebesaran Allah dan kebangkitan: hati al-Quran.", "Malaikat yang bersaf; pengorbanan Ibrahim; kisah para nabi; pujian kepada Allah.", "Dawud, Sulaiman dan Ayub; kejadian Adam dan kesombongan Iblis.", "Ikhlas dalam ibadah; rombongan ke syurga dan neraka; jangan berputus asa daripada rahmat Allah.", "Pengampun dosa; mukmin dari keluarga Firaun; doa malaikat.", "Penolakan terhadap al-Quran; seruan kepada Allah; membalas kejahatan dengan kebaikan.", "Wahyu; syura (musyawarah); hikmah dan keampunan Allah.", "Perhiasan dunia sementara; Ibrahim, Musa dan 'Isa; takwa.", "Malam yang diberkati; kaum Firaun; nasib orang soleh dan zalim.", "Tanda dalam alam; ikut wahyu bukan hawa nafsu; setiap jiwa dipertanggungjawabkan.", "Berbuat baik kepada ibu bapa; Hud dan kaum 'Ad; jin mendengar al-Quran.", "Mukmin dan kafir; berjuang di jalan Allah; mentadabbur al-Quran.", "Perjanjian Hudaibiyah; kemenangan yang nyata; Bai'ah di bawah pokok.", "Adab dengan Nabi; menyemak berita; persaudaraan; jauhi mengumpat.", "Kebangkitan dan pertanggungjawaban; Allah lebih dekat daripada urat leher.", "Sumpah demi angin; tetamu Ibrahim; tujuan penciptaan ialah ibadah.", "Sumpah demi Bukit Tur; ganjaran orang bertakwa dan kepastian azab.", "Penglihatan Nabi dan Mi'raj; menolak tuhan palsu; setiap orang menanggung amalnya.", "Terbelahnya bulan; umat terdahulu dibinasakan; al-Quran dimudahkan untuk diingati.", "Nikmat Allah, berulang \"Maka nikmat Tuhanmu yang manakah kamu dustakan?\"; taman syurga.", "Hari Kiamat: tiga golongan manusia; bukti kebangkitan; kemuliaan al-Quran.", "Nama-nama Allah; berinfak di jalan-Nya; dunia permainan dan hiasan.", "Kes Khaulah; adab majlis; kesetiaan kepada Allah.", "Pengusiran Bani Nadhir; harta fai'; nama-nama Allah yang indah.", "Wala' dan hubungan dengan orang kafir; ujian wanita berhijrah.", "Menepati kata-kata; Musa dan 'Isa; berjuang dalam saf.", "Nabi sebagai pengajar; solat Jumaat.", "Sifat munafik; jangan dilalaikan oleh harta dan anak.", "Hari kerugian dan keuntungan; taat; keluarga sebagai ujian.", "Hukum talak dan 'iddah; takwa membuka jalan keluar.", "Pengajaran rumah tangga; taubat nasuha; Maryam dan Asiah.", "Kekuasaan Allah; penciptaan hidup dan mati; renungi langit.", "Akhlak mulia Nabi; pemilik kebun; sabar.", "Hari yang pasti; umat yang dibinasakan; kebenaran al-Quran.", "Tangga-tangga naik malaikat; sifat tergesa-gesa manusia; sifat orang yang teguh.", "Dakwah panjang Nuh kepada kaumnya dan doanya.", "Jin mendengar al-Quran dan beriman; hanya Allah mengetahui perkara ghaib.", "Solat malam; membaca al-Quran dengan tartil; sabar.", "Seruan memberi peringatan; kebersihan diri; amaran neraka dan pertanggungjawaban.", "Hari Kiamat; roh ketika maut; Allah berkuasa menghidupkan semula.", "Kejadian manusia sebagai ujian; orang soleh dan ganjaran mereka.", "Sumpah demi angin; celaka bagi yang mendustakan; tanda kekuasaan Allah.", "Berita besar: Hari Pembalasan; tanda dalam alam.", "Malaikat mencabut nyawa; Musa dan Firaun; kiamat.", "Lelaki buta; al-Quran sebagai peringatan; hari manusia lari dari keluarga.", "Perubahan alam pada hari akhir; kebenaran al-Quran.", "Langit terbelah; malaikat mencatat amal; Hari Pembalasan.", "Celaka orang menipu timbangan; Sijjin dan 'Illiyyin; mukmin diejek.", "Langit terbelah; menerima kitab amalan di kanan atau kiri.", "Kisah Ashabul Ukhdud; mukmin teguh; Allah Maha Mengawasi.", "Bintang yang menembusi; asal kejadian manusia; al-Quran pemutus.", "Bertasbih kepada Tuhan Yang Maha Tinggi; akhirat lebih baik.", "Hari yang meliputi; nasib wajah-wajah; renungi ciptaan.", "Penguasa zalim terdahulu; ujian harta; jiwa yang tenang.", "Kesusahan hidup manusia; jalan mendaki: membebaskan, memberi makan, sabar.", "Menyucikan jiwa; kaum Thamud.", "Dua jalan: memberi dan takwa berbanding bakhil.", "Allah tidak meninggalkanmu; ingat nikmat; sayangi anak yatim.", "Kelapangan: bersama kesulitan ada kemudahan.", "Sebaik-baik kejadian; iman dan amal soleh.", "Wahyu pertama: \"Bacalah!\"; kesombongan; sujud dan mendekat.", "Malam Lailatul Qadar, lebih baik daripada seribu bulan.", "Bukti yang nyata; ibadah ikhlas; sebaik dan seburuk makhluk.", "Gempa bumi; sebesar zarah kebaikan dan kejahatan akan dilihat.", "Kuda berlari; manusia tidak bersyukur; kubur dibongkar.", "Hari yang menggegarkan; timbangan amal.", "Bermegah-megah melalaikan; kamu akan ditanya tentang nikmat.", "Masa: iman, amal soleh, nasihat kebenaran dan sabar menyelamatkan daripada rugi.", "Celaka pengumpat dan penimbun harta.", "Allah membinasakan tentera bergajah.", "Bersyukur kepada Tuhan Kaabah.", "Mendustakan agama, mengabaikan anak yatim dan solat, menolak bantuan kecil.", "Kurnia yang banyak; solat dan berkorban kerana Allah.", "Pemisahan ibadah yang jelas: untukmu agamamu, untukku agamaku.", "Kemenangan dan manusia memeluk Islam; bertasbih dan beristighfar.", "Nasib Abu Lahab.", "Tauhid murni: Allah Maha Esa, tempat bergantung.", "Berlindung dengan Allah daripada kejahatan zahir.", "Berlindung daripada bisikan syaitan."];
 let LANG="en";try{LANG=localStorage.getItem("quran-lang")||"en"}catch(e){}
 function sumData(){
   const L=LANG==="ms"?SUM_MS:SUM_EN,done=[],part=[];
-  for(let s=1;s<=114;s++){const a=START[s],b=END(s);let c=0;for(let p=a;p<=b;p++)if(doneFor(p,s))c++;
-    if(c===b-a+1)done.push(s);else if(c>0)part.push([s,c,b-a+1])}
+  for(let s=1;s<=114;s++){const c=ayatRead(s),tot=CNT[s];
+    if(c===tot)done.push(s);else if(c>0)part.push([s,c,tot])}
   return {L,done,part};
 }
 function sumText(){
   const {L,done,part}=sumData(),ms=LANG==="ms",n=readPages().length;
-  let t=(ms?"Ringkasan bacaan al-Quran saya":"My Quran reading summary")+"\n"+n+"/604 "+(ms?"muka surat":"pages")+" ("+(n/604*100).toFixed(1)+"%) · "+done.length+" "+(ms?"surah selesai":"surahs completed")+"\n\n";
+  let t=(ms?"Ringkasan bacaan al-Quran saya":"My Quran reading summary")+"\n"+n+"/604 "+(ms?"muka surat":"pages")+" · "+countAyat()+"/6236 ayat ("+(countAyat()/6236*100).toFixed(1)+"%) · "+done.length+" "+(ms?"surah selesai":"surahs completed")+"\n\n";
   done.forEach(s=>t+=s+". "+NAMES[s-1]+" (p."+START[s]+"–"+END(s)+"): "+L[s-1]+"\n");
-  part.forEach(([s,c,tot])=>t+=s+". "+NAMES[s-1]+" ("+(ms?"sedang dibaca":"in progress")+" "+c+"/"+tot+"): "+L[s-1]+"\n");
+  part.forEach(([s,c,tot])=>t+=s+". "+NAMES[s-1]+" ("+(ms?"sedang dibaca":"in progress")+" "+c+"/"+tot+" "+(ms?"ayat":"ayat")+"): "+L[s-1]+"\n");
   return t;
 }
 function renderSummary(){
@@ -285,10 +355,10 @@ function renderSummary(){
   const row=(s,tag)=>`<div class="srow"><div class="h"><span>${s}. ${NAMES[s-1]}</span><span>p.${START[s]}${END(s)>START[s]?"–"+END(s):""}${tag||""}</span></div><div style="font-size:13px">${L[s-1]}</div></div>`;
   let h=`<div class="card"><div class="chips"><button data-l="en" class="${!ms?"on":""}">English</button><button data-l="ms" class="${ms?"on":""}">Bahasa Melayu</button></div>
   <div style="font-size:16px;font-weight:700">${ms?"Ringkasan bacaan saya":"What I've read so far"}</div>
-  <div class="mut" style="margin:2px 0 10px">${n}/604 ${ms?"muka surat":"pages"} · ${done.length} ${ms?"surah selesai":"surahs completed"}${part.length?" · "+part.length+" "+(ms?"sedang dibaca":"in progress"):""}</div>`;
+  <div class="mut" style="margin:2px 0 10px">${n}/604 ${ms?"muka surat":"pages"} · ${countAyat()}/6236 ayat · ${done.length} ${ms?"surah selesai":"surahs completed"}${part.length?" · "+part.length+" "+(ms?"sedang dibaca":"in progress"):""}</div>`;
   if(!done.length&&!part.length)h+=`<div class="mut">${ms?"Belum ada bacaan lagi.":"Nothing read yet."}</div>`;
   done.forEach(s=>h+=row(s));
-  part.forEach(([s,c,t])=>h+=row(s," · "+c+"/"+t));
+  part.forEach(([s,c,t])=>h+=row(s," · "+c+"/"+t+" ayat"));
   h+=`<button class="btn sec" id="cs" style="margin-top:10px">${ms?"Salin ringkasan":"Copy summary"}</button><div class="mut" id="csm" style="margin-top:6px"></div></div>`;
   el.innerHTML=h;
   el.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem("quran-lang",LANG)}catch(e){}renderSummary()});
@@ -304,31 +374,33 @@ function renderBackup(){
   <div class="mut" id="bkm" style="margin-top:8px"></div></div>`;
   const ta=document.getElementById("bk"),m=document.getElementById("bkm");
   document.getElementById("ex").onclick=async()=>{
-    ta.value=JSON.stringify({app:"quran-tracker",v:1,pages:S,goal:G});ta.focus();ta.select();
+    ta.value=JSON.stringify({app:"quran-tracker",v:2,ay:packAY(),goal:G});ta.focus();ta.select();
     let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){}
     m.textContent=ok?"Copied to clipboard. Paste it somewhere safe.":"Select all in the box and copy it manually."};
   document.getElementById("im").onclick=()=>{
-    try{const v=JSON.parse(ta.value);const a=v&&v.pages;
-      if(!Array.isArray(a)||a.length!==605)throw 0;
-      snap();S=a;if(v.goal&&v.goal.days>0&&v.goal.start)G=v.goal;save();render();m.textContent="Imported: "+readPages().length+" pages restored."}
+    try{const v=JSON.parse(ta.value);let a=null;
+      if(v&&v.ay)a=unpackAY(v.ay);else if(v&&Array.isArray(v.pages)&&v.pages.length===605)a=fromPages(v.pages,(v.goal&&v.goal.pt)||{});
+      if(!a)throw 0;
+      snap();AY=a;if(v.goal&&v.goal.days>0&&v.goal.start){G=v.goal;delete G.pt}rebuild();save();render();m.textContent="Imported: "+readPages().length+" pages / "+countAyat()+" ayat restored."}
     catch(e){m.textContent="That doesn't look like a valid backup."}};
 }
 let nkArm=false;
 const dayNum=s=>{const [y,m,d]=s.split("-").map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
 function renderGoal(){
   const el=document.getElementById("goalCard"),t=today();
-  const left=604-readPages().length,doneToday=S.filter(v=>v===t).length;
+  const left=6236-countAyat(),doneToday=countDate(t);
   const elapsed=Math.max(0,dayNum(t)-dayNum(G.start)),daysLeft=G.days-elapsed;
   const deadline=addDays(G.start,G.days-1);
   let body;
   if(left===0)body=`<b>🎉 Khatam! Alhamdulillah.</b>`;
-  else if(daysLeft<=0)body=`<b style="color:var(--gold)">Goal date passed</b> · ${left} pages left. Set a new goal below.`;
+  else if(daysLeft<=0)body=`<b style="color:var(--gold)">Goal date passed</b> · ${left} ayat left. Set a new goal below.`;
   else{
     const startOfDay=left+doneToday,target=Math.ceil(startOfDay/daysLeft),todo=Math.max(0,target-doneToday);
-    const from=nextUnread();
+    const nid=nextAyah(),pg=n=>(n/10.32).toFixed(1);
+    const from=nid?" (from "+surahOfId(nid)+". "+NAMES[surahOfId(nid)-1]+" ayah "+ayahOf(nid)+")":"";
     body=`<div style="font-size:13px;color:var(--mute)">Finish by <b style="color:var(--ink)">${fmt(deadline)}</b> · ${daysLeft} day${daysLeft>1?"s":""} left</div>
-    <div style="font-size:20px;font-weight:700;margin:4px 0">${todo>0?"Today: "+todo+" more page"+(todo>1?"s":"")+(from?" (from page "+from+")":""):"✅ Today's target done"}</div>
-    <div class="mut">Target ${target} page${target>1?"s":""}/day · read today ${doneToday}</div>
+    <div style="font-size:20px;font-weight:700;margin:4px 0">${todo>0?"Today: "+todo+" more ayat (≈ "+pg(todo)+" pages)"+from:"✅ Today's target done"}</div>
+    <div class="mut">Target ${target} ayat/day (≈ ${pg(target)} pages) · read today ${doneToday}</div>
     <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,doneToday/target*100)}%"></i></div>`;
   }
   el.innerHTML=`<div class="lbl" style="margin-bottom:4px">🎯 Goal</div>${body}
@@ -338,10 +410,10 @@ function renderGoal(){
   document.getElementById("nk").onclick=()=>{
     if(!nkArm){nkArm=true;renderGoal();setTimeout(()=>{if(nkArm){nkArm=false;renderGoal()}},5000);return}
     nkArm=false;snap();const k=G.k||[];const v=parseInt(document.getElementById("gd").value);
-    k.push({n:k.length+1,ended:today(),pages:readPages().length});
-    S=Array(605).fill(null);G={days:(v>=1&&v<=365)?v:28,start:today(),k};save();render();
-    toast("New khatam started — "+G.days+" days, "+Math.ceil(604/G.days)+" pages/day")};
-  document.getElementById("gs").onclick=()=>{const v=parseInt(document.getElementById("gd").value);if(v>=1&&v<=365){G={days:v,start:today(),k:G.k||[],pt:G.pt||{}};save();render()}};
+    k.push({n:k.length+1,ended:today(),pages:readPages().length,ayat:countAyat()});
+    AY=Array(6238).fill(null);rebuild();G={days:(v>=1&&v<=365)?v:28,start:today(),k};save();render();
+    toast("New khatam started — "+G.days+" days, "+Math.ceil(6236/G.days)+" ayat/day")};
+  document.getElementById("gs").onclick=()=>{const v=parseInt(document.getElementById("gd").value);if(v>=1&&v<=365){G={days:v,start:today(),k:G.k||[]};save();render()}};
 }
 function renderReadRow(){
   const el=document.getElementById("readRow"),p=nextUnread()||604;
@@ -360,9 +432,12 @@ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
 try{if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 loadMaghrib();
 (function init(){
-  try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v)&&v.length===605)S=v}catch(e){}
-  if(!S)S=defaults();
   try{const g=JSON.parse(localStorage.getItem(KEY+"-goal"));if(g&&g.days>0&&g.start)G=g}catch(e){}
+  let hadV2=false,migrated=false;
+  try{const a=unpackAY(JSON.parse(localStorage.getItem(KEY2)));if(a){AY=a;hadV2=true}}catch(e){}
+  if(!hadV2){try{const v=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(v)&&v.length===605){AY=fromPages(v,G.pt||{});hadV2=true;migrated=true}}catch(e){}}
+  if(G.pt)delete G.pt;
+  rebuild();if(migrated)save();
   render();
   (async()=>{
     try{
@@ -372,10 +447,15 @@ loadMaghrib();
       const ref=db.collection("data/users/"+id).doc("quran");
       const snapD=await ref.get();
       const data=snapD&&(snapD.data?snapD.data():snapD);
-      if(data&&data.pages){try{const v=JSON.parse(data.pages);if(Array.isArray(v)&&v.length===605){S=v;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}}catch(e){}}
-      if(data&&data.goal){try{const g=JSON.parse(data.goal);if(g&&g.days>0&&g.start)G=g}catch(e){}}
+      let g2=null;if(data&&data.goal){try{g2=JSON.parse(data.goal)}catch(e){}}
+      let changed=false;
+      if(data&&data.ay){try{const a=unpackAY(JSON.parse(data.ay));if(a){AY=a;changed=true}}catch(e){}}
+      else if(data&&data.pages&&!hadV2){try{const v=JSON.parse(data.pages);if(Array.isArray(v)&&v.length===605){AY=fromPages(v,(g2&&g2.pt)||{});changed=true}}catch(e){}}
+      if(g2&&g2.days>0&&g2.start){G=g2}
+      if(G.pt)delete G.pt;
       dbDoc=ref;
-      if(!(data&&data.pages))save();
+      rebuild();
+      if(!(data&&data.ay))save();
       render();
     }catch(e){}
   })();

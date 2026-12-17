@@ -403,7 +403,7 @@ function renderGoal(){
     body=`<div style="font-size:13px;color:var(--mute)">Finish by <b style="color:var(--ink)">${fmt(deadline)}</b> · ${daysLeft} day${daysLeft>1?"s":""} left</div>
     <div style="font-size:22px;font-weight:700;margin:4px 0">${todo>0?"Today: "+pgs+" page"+(pgs>1?"s":"")+" left to read":"✅ Today's target done"}</div>
     ${todo>0?`<div style="font-size:15px;font-weight:600">${todo} ayat${from}${to}</div>`:""}
-    <div class="mut" style="margin-top:2px">Target ${target} ayat/day (≈ ${Math.ceil(target/10.32)} pages) · read today ${doneToday}</div>
+    <div class="mut" style="margin-top:2px">Target ${target} ayat/day (${nid?pageOfId(Math.min(6236,nid+target-1))-pageOfId(nid)+1:Math.ceil(target/10.32)} pages) · read today ${doneToday}</div>
     <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,doneToday/target*100)}%"></i></div>`;
   }
   el.innerHTML=`<div class="lbl" style="margin-bottom:4px">🎯 Goal</div>${body}

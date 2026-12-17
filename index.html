@@ -395,16 +395,18 @@ function renderGoal(){
   if(left===0)body=`<b>🎉 Khatam! Alhamdulillah.</b>`;
   else if(daysLeft<=0)body=`<b style="color:var(--gold)">Goal date passed</b> · ${left} ayat left. Set a new goal below.`;
   else{
-    const startOfDay=left+doneToday,target=Math.ceil(startOfDay/daysLeft),todo=Math.max(0,target-doneToday);
-    const nid=nextAyah(),pg=n=>(n/10.32).toFixed(1);
-    const eid=nid?Math.min(6236,nid+todo-1):0,pgs=nid&&todo>0?pageOfId(eid)-pageOfId(nid)+1:Math.ceil(todo/10.32);
-    const to=eid&&todo>0?" → "+surahOfId(eid)+". "+NAMES[surahOfId(eid)-1]+" ayah "+ayahOf(eid):"";
+    let doneP=0;for(let p=1;p<=604;p++)if(S[p]===t)doneP++;
+    const leftP=604-readPages().length,target=Math.max(1,Math.ceil((leftP+doneP)/daysLeft)),todo=Math.max(0,target-doneP);
+    const nid=nextAyah(),sp=nid?pageOfId(nid):0,ep=Math.min(604,sp+todo-1);
+    const eid=nid&&todo>0?PF[ep+1]-1:0,nAy=eid?eid-nid+1:0;
+    const to=eid?" → "+surahOfId(eid)+". "+NAMES[surahOfId(eid)-1]+" ayah "+ayahOf(eid):"";
     const from=nid?" · "+surahOfId(nid)+". "+NAMES[surahOfId(nid)-1]+" ayah "+ayahOf(nid):"";
+    const pl=n=>n+" page"+(n===1?"":"s");
     body=`<div style="font-size:13px;color:var(--mute)">Finish by <b style="color:var(--ink)">${fmt(deadline)}</b> · ${daysLeft} day${daysLeft>1?"s":""} left</div>
-    <div style="font-size:22px;font-weight:700;margin:4px 0">${todo>0?"Today: "+pgs+" page"+(pgs>1?"s":"")+" left to read":"✅ Today's target done"}</div>
-    ${todo>0?`<div style="font-size:15px;font-weight:600">${todo} ayat${from}${to}</div>`:""}
-    <div class="mut" style="margin-top:2px">Target ${target} ayat/day (${nid?pageOfId(Math.min(6236,nid+target-1))-pageOfId(nid)+1:Math.ceil(target/10.32)} pages) · read today ${doneToday}</div>
-    <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,doneToday/target*100)}%"></i></div>`;
+    <div style="font-size:22px;font-weight:700;margin:4px 0">${todo>0?"Today: "+pl(todo)+" left to read":"✅ Today's target done"}</div>
+    ${todo>0?`<div style="font-size:15px;font-weight:600">${nAy} ayat${from}${to}</div>`:""}
+    <div class="mut" style="margin-top:2px">Target ${pl(target)}/day · read today ${doneP} · ${pl(leftP)} left in total</div>
+    <div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,doneP/target*100)}%"></i></div>`;
   }
   el.innerHTML=`<div class="lbl" style="margin-bottom:4px">🎯 Goal</div>${body}
   <div class="row" style="margin-top:10px;align-items:center"><span class="mut">Finish in</span><input id="gd" type="number" min="1" max="365" value="${G.days}" inputmode="numeric"><span class="mut">days</span><button class="btn sec" id="gs" style="width:auto">Set from today</button></div>

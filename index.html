@@ -232,15 +232,21 @@ function renderDate(){const rt=realToday(),[y,m,d]=rt.split("-").map(Number),t=t
 }
 setInterval(()=>{const t=today();if(lastDay!==null&&t!==lastDay){lastDay=t;render()}else{lastDay=t;renderDate()}},30000);
 function renderTop(){renderDate();
-  const na=countAyat(),np=readPages().length,leftA=6236-na,leftP=604-np,pct=na/6236*100;
-  document.getElementById("arc").style.strokeDashoffset=276.46*(1-na/6236);
-  document.getElementById("pct").innerHTML=pct.toFixed(1)+"%<small>"+na+" / 6236 ayat</small>";
-  const since=addDays(today(),-6);let last7=0,lastId=0;for(let i=1;i<=6236;i++){const v=AY[i];if(v){lastId=i;if(v!=="0"&&v>=since)last7++}}
-  const avg=last7/7;
-  let eta="–";if(leftA===0)eta="Khatam 🎉";else if(avg>0){const d=Math.ceil(leftA/avg);const dt=new Date();dt.setDate(dt.getDate()+d);eta=dt.toLocaleDateString(undefined,{day:"numeric",month:"short"})}
+  const na=countAyat(),np=readPages().length,leftA=6236-na,leftP=604-np,pct=np/604*100;
+  document.getElementById("arc").style.strokeDashoffset=276.46*(1-np/604);
+  document.getElementById("pct").innerHTML=pct.toFixed(1)+"%<small>"+np+" / 604 pages</small>";
+  const t=today(),since=addDays(t,-6);let last7=0,lastId=0,p7=0,doneP=0;
+  for(let i=1;i<=6236;i++){const v=AY[i];if(v){lastId=i;if(v!=="0"&&v>=since)last7++}}
+  for(let p=1;p<=604;p++){if(S[p]&&S[p]!=="0"&&S[p]>=since)p7++;if(S[p]===t)doneP++}
+  const avgA=last7/7,avgP=p7/7;
+  const daysLeft=G.days-Math.max(0,dayNum(t)-dayNum(G.start));
+  let eta="–";
+  if(leftP===0)eta="Khatam 🎉";
+  else if(daysLeft>0){const target=Math.max(1,Math.ceil((leftP+doneP)/daysLeft)),todo=Math.max(0,target-doneP),d=Math.ceil(Math.max(0,leftP-todo)/target);const dt=new Date(dayNum(addDays(t,d))*864e5);eta=dt.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}
+  else if(avgP>0){const d=Math.ceil(leftP/avgP);const dt=new Date();dt.setDate(dt.getDate()+d);eta=dt.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
   const sm=t=>`<small style="display:block;font-weight:400;color:var(--mute);font-size:11px">${t}</small>`;
   document.getElementById("stats").innerHTML=
-   `<div>Remaining<strong>${leftA} ayat</strong>${sm(leftP+" pages")}</div><div>Streak<strong>${streak()} day${streak()===1?"":"s"}</strong></div><div>Avg / day (7d)<strong>${Math.round(avg)} ayat</strong>${sm("≈ "+(avg/10.32).toFixed(1)+" pages")}</div><div>Est. finish<strong>${eta}</strong></div>`;
+   `<div>Remaining<strong>${leftP} pages</strong>${sm(leftA+" ayat")}</div><div>Streak<strong>${streak()} day${streak()===1?"":"s"}</strong></div><div>Avg / day (7d)<strong>${avgP.toFixed(1)} pages</strong>${sm(Math.round(avgA)+" ayat")}</div><div>Finish at goal pace<strong>${eta}</strong></div>`;
   document.getElementById("sub").textContent=lastId?"Last read: "+surahOfId(lastId)+". "+NAMES[surahOfId(lastId)-1]+" ayah "+ayahOf(lastId)+" · page "+pageOfId(lastId):"";
 }
 function surahOptions(sel){let o="";for(let x=1;x<=114;x++)o+=`<option value="${x}"${x===sel?" selected":""}>${x}. ${NAMES[x-1]} (${CNT[x]} ayat)</option>`;return o}

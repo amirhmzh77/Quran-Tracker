@@ -287,6 +287,7 @@ function ayTxt(ids){const g=ayGroup(ids);if(!g.length)return"";
   if(g.length<=4)return g.map(one).join(" · ");
   const [s1,r1]=g[0],[s2,r2]=g[g.length-1];return s1+". "+NAMES[s1-1]+" "+r1[0][0]+" → "+s2+". "+NAMES[s2-1]+" "+r2[r2.length-1][1]+" ("+g.length+" surahs)"}
 const pagesOf=ids=>{const st=new Set();ids.forEach(id=>st.add(pageOfId(id)));return [...st]};
+let LOG_OPEN=true;
 function renderRecap(){
   const el=document.getElementById("recap");
   const by={};for(let i=1;i<=6236;i++){const v=AY[i];if(v)(by[v]=by[v]||[]).push(i)}
@@ -301,12 +302,13 @@ function renderRecap(){
   else h+=`<div class="mut">Nothing logged in this period.</div>`;
   const pe=Object.entries(PT);
   if(pe.length)h+=`<div class="mut" style="margin-top:8px">Partly read pages: ${pe.map(([q])=>{let c=0;for(let i=PF[q];i<PF[+q+1];i++)if(AY[i])c++;return "page "+q+" ("+c+"/"+(PF[+q+1]-PF[q])+" ayat)"}).join("; ")}</div>`;
-  h+=`</div><div class="card">`;
+  h+=`</div><div class="card"><details id="dayLog"${LOG_OPEN?" open":""}><summary style="cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center">📅 Daily log <span class="mut" style="font-weight:400">${dates.length} day${dates.length===1?"":"s"} · tap to ${LOG_OPEN?"hide":"show"}</span></summary>`;
   if(!dates.length)h+=`<div class="mut">No sessions yet — tap “I've read page” above after you read.</div>`;
   dates.slice(0,60).forEach(d=>{const ids=by[d];h+=`<div class="day"><div class="d">${d===t?"Today":fmt(d)} <span class="mut">· ${hijri(d)}</span> <span class="mut">· ${ids.length} ayat</span></div><div class="p">Pages ${runTxt(runs(pagesOf(ids)))}</div><div class="s">${ayTxt(ids)}</div></div>`});
   if(by["0"]){const ids=by["0"];h+=`<div class="day"><div class="d">Before tracking <span class="mut">· ${ids.length} ayat</span></div><div class="p">Pages ${runTxt(runs(pagesOf(ids)))}</div><div class="s">${ayTxt(ids)}</div></div>`}
-  h+=`</div>`;
+  h+=`</details></div>`;
   el.innerHTML=h;
+  const dl=el.querySelector("#dayLog");if(dl)dl.addEventListener("toggle",()=>{if(LOG_OPEN!==dl.open){LOG_OPEN=dl.open;renderRecap()}});
   el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{period=b.dataset.p;renderRecap()});
 }
 function renderPages(){

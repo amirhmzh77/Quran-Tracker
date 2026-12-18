@@ -17,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-ap
 h1{font-size:18px;margin:0 0 2px}
 .sub{color:var(--mute);font-size:13px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.top{display:flex;gap:14px;align-items:center}
+.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .ring{position:relative;width:104px;height:104px;flex:none}
 .ring svg{transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px}
@@ -78,6 +78,7 @@ details.sp{margin:6px 0 10px;font-size:13px}details.sp summary{color:var(--green
 <div class="sub" id="sub"></div>
 
 <div class="card top">
+  <div class="lbl" style="flex-basis:100%;margin-bottom:-6px">📊 Progress</div>
   <div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--un)" stroke-width="10"/><circle id="arc" cx="52" cy="52" r="44" fill="none" stroke="var(--btn)" stroke-width="10" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46"/></svg><b id="pct">0%<small>of 604</small></b></div>
   <div class="stats" id="stats"></div>
 </div>
@@ -260,7 +261,7 @@ function renderNext(){
   if(part)note=`<div style="font-size:13px;color:var(--dot)">● Part of this page is already read — continue from ${nm(s)} ayah ${a}</div>`;
   if(r.length>1){note+=`<div style="font-size:13px;color:var(--dot)">● Shared page: ${r.map(nm).join(" → ")}</div>`;
     extra=r.slice(0,-1).map((x,i)=>lastIdOf(x)>=id?`<button class="btn sec" data-pk="${i+1}">Stop after ${nm(x)} (continue later)</button>`:"").join("")}
-  el.innerHTML=`<div class="lbl">${lastP?"You last finished page "+lastP:"Not started yet"}</div>
+  el.innerHTML=`<div class="lbl" style="margin-bottom:4px">📌 Status</div><div class="lbl">${lastP?"You last finished page "+lastP:"Not started yet"}</div>
   <div style="font-size:13px;color:var(--mute)">${part?"Continue":"Up next"}</div><div style="font-size:24px;font-weight:700;margin-top:-6px">Page ${p}</div><div class="mut" style="margin-top:-6px">${nm(s)} · ayah ${a} · Juz ${juzOf(p)}</div>${note}
   <button class="btn" id="fin">✓ ${part?"I've read the rest of page "+p:"I've read page "+p}</button>${extra}
   <div class="lbl" style="margin-top:2px">Read several pages? Enter the last page you finished:</div>

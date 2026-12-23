@@ -43,6 +43,7 @@ input[type=number]{flex:1;min-width:0;border:1px solid var(--line);background:va
 .day .d{font-weight:600}
 .day .p{color:var(--green)}
 .day .s{color:var(--mute);font-size:13px}
+.rf{margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.rf summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--mute)}.nrow{display:flex;gap:8px;align-items:center;margin:6px 0}.nrow span{font-size:12px;color:var(--mute);min-width:42px}.nin{flex:1;min-width:0;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
 .sum{display:flex;gap:10px;margin-bottom:10px}
 .sum div{flex:1;background:var(--bg);border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--mute)}
 .sum strong{display:block;font-size:20px;color:var(--ink)}
@@ -155,6 +156,8 @@ function fromPages(S1,pt1){const a=Array(6238).fill(null);
     else if(pt1&&pt1[p]){const r=surahsOn(p).slice(0,pt1[p].k);for(const sx of r){const lo=Math.max(PF[p],FIRST[sx]),hi=Math.min(PF[p+1]-1,lastIdOf(sx));for(let i=lo;i<=hi;i++)a[i]=pt1[p].d||"0"}}}
   return a}
 let G={days:28,start:today()};
+let NOTES={};try{NOTES=JSON.parse(localStorage.getItem("quran-tracker-notes"))||{}}catch(e){}
+let RF_OPEN=new Set();
 let prev=null, tab="recap", period="all", saveT=null, dbDoc=null;
 
 function surahsOn(p){const r=[];for(let s=1;s<=114;s++)if(p>=START[s]&&p<=END(s))r.push(s);return r}
@@ -168,10 +171,10 @@ const nextUnread=()=>{for(let p=1;p<=604;p++)if(!S[p])return p;return null};
 
 function save(){
   const packed=packAY();
-  try{localStorage.setItem(KEY2,JSON.stringify(packed));localStorage.setItem(KEY+"-goal",JSON.stringify(G))}catch(e){}
+  try{localStorage.setItem(KEY2,JSON.stringify(packed));localStorage.setItem(KEY+"-goal",JSON.stringify(G));localStorage.setItem("quran-tracker-notes",JSON.stringify(NOTES))}catch(e){}
   if(!dbDoc)return;
   clearTimeout(saveT);
-  saveT=setTimeout(()=>{dbDoc.set({ay:JSON.stringify(packed),goal:JSON.stringify(G),updated:Date.now()}).catch(()=>{})},700);
+  saveT=setTimeout(()=>{dbDoc.set({ay:JSON.stringify(packed),goal:JSON.stringify(G),notes:JSON.stringify(NOTES),updated:Date.now()}).catch(()=>{})},700);
 }
 function snap(){prev={AY:AY.slice(),G:JSON.stringify(G)}}
 function markIds(a,b){const t=today();for(let i=a;i<=b;i++)if(!AY[i])AY[i]=t}
@@ -304,11 +307,21 @@ function renderRecap(){
   if(pe.length)h+=`<div class="mut" style="margin-top:8px">Partly read pages: ${pe.map(([q])=>{let c=0;for(let i=PF[q];i<PF[+q+1];i++)if(AY[i])c++;return "page "+q+" ("+c+"/"+(PF[+q+1]-PF[q])+" ayat)"}).join("; ")}</div>`;
   h+=`</div><div class="card"><details id="dayLog"${LOG_OPEN?" open":""}><summary style="cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center">📅 Daily log <span class="mut" style="font-weight:400">${dates.length} day${dates.length===1?"":"s"} · tap to ${LOG_OPEN?"hide":"show"}</span></summary>`;
   if(!dates.length)h+=`<div class="mut">No sessions yet — tap “I've read page” above after you read.</div>`;
-  dates.slice(0,60).forEach(d=>{const ids=by[d];h+=`<div class="day"><div class="d">${d===t?"Today":fmt(d)} <span class="mut">· ${hijri(d)}</span> <span class="mut">· ${ids.length} ayat</span></div><div class="p">Pages ${runTxt(runs(pagesOf(ids)))}</div><div class="s">${ayTxt(ids)}</div></div>`});
+  const esc=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  const escA=x=>String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  const TH=LANG==="ms"?SUM_MS:SUM_EN;
+  dates.slice(0,60).forEach(d=>{const ids=by[d],pgs=pagesOf(ids).sort((a,b)=>a-b);
+    const themes=ayGroup(ids).map(([x,r])=>`<div style="margin:4px 0"><b>${x}. ${NAMES[x-1]}</b> <span class="mut">${runTxt(r)}</span><br><span style="font-size:13px">${esc(TH[x-1]||"")}</span></div>`).join("");
+    const nNotes=pgs.filter(p=>NOTES[p]).length;
+    h+=`<div class="day"><div class="d">${d===t?"Today":fmt(d)} <span class="mut">· ${hijri(d)}</span> <span class="mut">· ${ids.length} ayat</span></div><div class="p">Pages ${runTxt(runs(pgs))} (${pgs.length} page${pgs.length===1?"":"s"})</div><div class="s">${ayTxt(ids)}</div>
+    <details class="rf" data-k="t${d}"${RF_OPEN.has("t"+d)?" open":""}><summary>💭 Surah themes</summary>${themes}<div class="mut" style="font-size:11px">Language follows the Summary tab (EN / MS).</div></details>
+    <details class="rf" data-k="n${d}"${RF_OPEN.has("n"+d)?" open":""}><summary>📝 My reflection${nNotes?" · "+nNotes+" note"+(nNotes>1?"s":""):""}</summary>${pgs.map(p=>`<div class="nrow"><span>p. ${p}</span><input class="nin" data-pg="${p}" value="${escA(NOTES[p]||"")}" placeholder="What did page ${p} teach you?" maxlength="300"></div>`).join("")}</details></div>`});
   if(by["0"]){const ids=by["0"];h+=`<div class="day"><div class="d">Before tracking <span class="mut">· ${ids.length} ayat</span></div><div class="p">Pages ${runTxt(runs(pagesOf(ids)))}</div><div class="s">${ayTxt(ids)}</div></div>`}
   h+=`</details></div>`;
   el.innerHTML=h;
   const dl=el.querySelector("#dayLog");if(dl)dl.addEventListener("toggle",()=>{if(LOG_OPEN!==dl.open){LOG_OPEN=dl.open;renderRecap()}});
+  el.querySelectorAll("details.rf").forEach(x=>x.addEventListener("toggle",()=>{x.open?RF_OPEN.add(x.dataset.k):RF_OPEN.delete(x.dataset.k)}));
+  el.querySelectorAll(".nin").forEach(i=>i.addEventListener("change",()=>{const v=i.value.trim();if(v)NOTES[i.dataset.pg]=v;else delete NOTES[i.dataset.pg];save()}));
   el.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{period=b.dataset.p;renderRecap()});
 }
 function renderPages(){
@@ -383,14 +396,14 @@ function renderBackup(){
   <div class="mut" id="bkm" style="margin-top:8px"></div></div>`;
   const ta=document.getElementById("bk"),m=document.getElementById("bkm");
   document.getElementById("ex").onclick=async()=>{
-    ta.value=JSON.stringify({app:"quran-tracker",v:2,ay:packAY(),goal:G});ta.focus();ta.select();
+    ta.value=JSON.stringify({app:"quran-tracker",v:2,ay:packAY(),goal:G,notes:NOTES});ta.focus();ta.select();
     let ok=false;try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){}
     m.textContent=ok?"Copied to clipboard. Paste it somewhere safe.":"Select all in the box and copy it manually."};
   document.getElementById("im").onclick=()=>{
     try{const v=JSON.parse(ta.value);let a=null;
       if(v&&v.ay)a=unpackAY(v.ay);else if(v&&Array.isArray(v.pages)&&v.pages.length===605)a=fromPages(v.pages,(v.goal&&v.goal.pt)||{});
       if(!a)throw 0;
-      snap();AY=a;if(v.goal&&v.goal.days>0&&v.goal.start){G=v.goal;delete G.pt}rebuild();save();render();m.textContent="Imported: "+readPages().length+" pages / "+countAyat()+" ayat restored."}
+      snap();AY=a;if(v.notes&&typeof v.notes==="object")NOTES=v.notes;if(v.goal&&v.goal.days>0&&v.goal.start){G=v.goal;delete G.pt}rebuild();save();render();m.textContent="Imported: "+readPages().length+" pages / "+countAyat()+" ayat restored."}
     catch(e){m.textContent="That doesn't look like a valid backup."}};
 }
 let nkArm=false;
@@ -465,6 +478,7 @@ loadMaghrib();
       let changed=false;
       if(data&&data.ay){try{const a=unpackAY(JSON.parse(data.ay));if(a){AY=a;changed=true}}catch(e){}}
       else if(data&&data.pages&&!hadV2){try{const v=JSON.parse(data.pages);if(Array.isArray(v)&&v.length===605){AY=fromPages(v,(g2&&g2.pt)||{});changed=true}}catch(e){}}
+      if(data&&data.notes){try{const n=JSON.parse(data.notes);if(n&&typeof n==="object")NOTES=Object.assign({},n,NOTES)}catch(e){}}
       if(g2&&g2.days>0&&g2.start){G=g2}
       if(G.pt)delete G.pt;
       dbDoc=ref;
